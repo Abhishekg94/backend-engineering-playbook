@@ -1,6 +1,9 @@
 # engineering-playbook
 engineering-playbook
 
+## Topics
+
+- [AI content](ai-content/README.md) — guidance for building AI-powered backend systems
 
 ## Run the Java program only (using Maven)
 
