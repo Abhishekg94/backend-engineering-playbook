@@ -1,19 +1,17 @@
 
 Java Singleton — Interview Revision
-1. Bill Pugh Singleton
-Java
+1. Bill Pugh Singleton Java
+
 public class Singleton {
-
     private Singleton() {}
-
     private static class Holder {
         private static final Singleton INSTANCE = new Singleton();
     }
-
     public static Singleton getInstance() {
         return Holder.INSTANCE;
     }
 }
+
 Purpose: Lazy initialization with built-in thread safety.
 
 Key points:
@@ -22,14 +20,12 @@ The JVM initializes Holder only when getInstance() is called.
 Class initialization is thread-safe.
 No explicit synchronization is required.
 Recommended when lazy initialization is needed.
-2. Double-Checked Locking
-Java
+
+2. Double-Checked Locking Java
+
 public class Singleton {
-
     private static volatile Singleton instance;
-
     private Singleton() {}
-
     public static Singleton getInstance() {
         if (instance == null) {
             synchronized (Singleton.class) {
@@ -44,13 +40,12 @@ public class Singleton {
 Purpose: Lazy initialization with low synchronization overhead.
 
 Key points:
-
 The first null check avoids synchronization after initialization.
 The second null check prevents duplicate object creation.
 volatile ensures safe publication and visibility across threads.
 The initialization must remain guarded by synchronized.
-3. Enum Singleton
-Java
+
+3. Enum Singleton Java
 public enum Singleton {
     INSTANCE;
 
