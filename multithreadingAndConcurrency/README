@@ -1,0 +1,115 @@
+Here’s paste-ready content for `multithreadingAndConcurrency/README`:
+
+````markdown
+# Multithreading and Concurrency
+
+Concurrency is the ability to make progress on multiple tasks during the same time period. It’s common in backend systems, where a service may handle many requests, perform I/O, and run background jobs at once.
+
+## Concurrency vs. Parallelism
+
+- **Concurrency** is about managing multiple tasks that overlap in time. A single processor can switch between tasks.
+- **Parallelism** is about executing multiple tasks at the same instant, typically on multiple processor cores.
+
+A program can be concurrent without being parallel. For example, a server can switch between requests while each request waits for a database response.
+
+## Processes and Threads
+
+- A **process** has its own memory space and resources.
+- A **thread** is an execution path within a process. Threads share the process’s memory, which makes communication easier but also creates risks when they access shared state.
+
+Threads are useful for tasks that can make progress independently, but creating and coordinating too many threads has costs: memory use, scheduling overhead, and contention.
+
+## Common Problems
+
+### Race conditions
+
+A race condition occurs when a program’s result depends on the timing or order of concurrent operations.
+
+For example, two requests might read the same account balance, subtract different amounts, and overwrite each other’s updates. Protect shared state with synchronization, atomic operations, or a design that avoids shared mutable state.
+
+### Deadlocks
+
+A deadlock occurs when tasks wait indefinitely for resources held by one another. Common causes include acquiring locks in inconsistent orders and holding locks while waiting for I/O.
+
+Ways to reduce deadlock risk:
+
+- Acquire locks in a consistent order.
+- Keep critical sections short.
+- Avoid blocking operations while holding locks.
+- Use timeouts where appropriate.
+
+### Starvation and contention
+
+- **Starvation** happens when a task is repeatedly denied access to a resource it needs.
+- **Contention** happens when many tasks compete for the same resource, reducing throughput.
+
+More threads do not always mean better performance. Measure throughput and latency under realistic load.
+
+## Coordination Tools
+
+Concurrency APIs differ by language, but commonly provide:
+
+- **Mutexes and locks** to protect shared mutable state.
+- **Semaphores** to limit concurrent access to a resource.
+- **Atomic operations** for safe updates to simple shared values.
+- **Condition variables** to let tasks wait for a state change.
+- **Queues and channels** to pass work or messages between tasks.
+- **Thread pools** to reuse a bounded number of worker threads.
+
+Prefer higher-level abstractions such as executors, task groups, queues, and futures over manually managing threads when possible.
+
+## Backend Concurrency Patterns
+
+### Thread pools
+
+A thread pool processes tasks using a fixed or bounded number of workers. This limits resource use and avoids repeatedly creating threads.
+
+### Producer–consumer queues
+
+Producers add work to a queue; consumers process it. A bounded queue can apply backpressure when workers cannot keep up.
+
+### Asynchronous I/O
+
+Async I/O allows a service to handle other work while waiting for network, disk, or database operations. It can improve resource utilization for I/O-heavy workloads, but does not automatically make CPU-heavy work faster.
+
+### Stateless request handling
+
+Keeping request handlers stateless where practical makes it easier to serve requests concurrently and scale across multiple processes or machines.
+
+## Safe Design Practices
+
+- Minimize shared mutable state.
+- Make ownership of shared data explicit.
+- Use thread-safe libraries and data structures.
+- Protect each shared invariant consistently.
+- Avoid holding locks across network or disk operations.
+- Bound worker pools, queues, and in-flight requests.
+- Use timeouts and cancellation for work that may stall.
+- Make retries safe with idempotency where possible.
+- Test under concurrent load; ordinary tests may not expose timing bugs.
+
+## Choosing an Approach
+
+Before adding threads or async code, identify the bottleneck:
+
+- **I/O-bound work** often benefits from async I/O or a modest worker pool.
+- **CPU-bound work** may benefit from parallel execution, depending on the language runtime and available cores.
+- **Shared-state-heavy work** may become slower with more concurrency due to synchronization and contention.
+
+Benchmark with representative workloads and monitor latency, throughput, queue depth, errors, and resource usage.
+
+## Interview Questions
+
+1. What is the difference between concurrency and parallelism?
+2. What is a race condition, and how can it be prevented?
+3. What conditions can cause a deadlock?
+4. When would you use a mutex, semaphore, or atomic operation?
+5. How does a thread pool help a backend service?
+6. What is backpressure, and why are bounded queues useful?
+7. When would you choose asynchronous I/O over threads?
+8. Why can increasing the number of threads reduce performance?
+
+## Further Study
+
+Explore the concurrency primitives and memory model of the language used by your project. Pay particular attention to thread safety, cancellation, timeouts, and how the runtime schedules work.
+````
